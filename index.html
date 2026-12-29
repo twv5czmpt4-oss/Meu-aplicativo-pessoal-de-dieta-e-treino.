@@ -7,7 +7,7 @@
 :root{--bg:#07101d;--surface:#0e1b2c;--surface2:#14253b;--surface3:#1b304a;--line:#263d59;--text:#f4f8ff;--muted:#9db0c9;--green:#37e0a3;--green2:#17b982;--blue:#69aaff;--orange:#ffbd69;--red:#ff7187;--purple:#b69aff;--shadow:0 18px 50px #0004}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3857 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:0 15px}
-header{padding:23px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--green),#0d9e79);display:grid;place-items:center;color:#05251a;font-size:23px;box-shadow:0 8px 25px #19c58b35}h1{font-size:23px;line-height:1;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.status{font-size:10px;font-weight:900;letter-spacing:.9px;color:var(--green);border:1px solid #28624f;background:#103328;padding:7px 10px;border-radius:30px}
+header{padding:23px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--green),#0d9e79);display:grid;place-items:center;color:#05251a;font-size:23px;box-shadow:0 8px 25px #19c58b35}h1{font-size:23px;line-height:1;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.status{font-size:10px;font-weight:900;letter-spacing:.9px;color:var(--green);border:1px solid #28624f;background:#103328;padding:7px 10px;border-radius:30px}.profile-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.profile-switch select{width:auto;max-width:145px;padding:8px;font-size:12px}.profile-switch .btn{padding:8px 10px;font-size:11px}
 .nav{display:flex;gap:7px;overflow:auto;padding:4px 0 15px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{white-space:nowrap;border:1px solid var(--line);background:#102037;color:var(--muted);border-radius:12px;padding:10px 13px;font-weight:750;font-size:13px}.nav button.active{background:var(--green);border-color:var(--green);color:#05251a}
 .page{display:none}.page.active{display:block}.layout{display:grid;grid-template-columns:1fr;gap:13px}.card{background:linear-gradient(145deg,#12233a,#0c192a);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}.hero{background:linear-gradient(115deg,#123c37,#142a43 58%,#192640);border-color:#2b6659}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:900;text-transform:uppercase;color:var(--green)}h2{font-size:19px;letter-spacing:-.35px;margin:4px 0 13px}h3{font-size:14px;margin:15px 0 8px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.welcome{font-size:24px;line-height:1.13;font-weight:850;letter-spacing:-.7px;margin:7px 0}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#192d46;border:1px solid #2a405d;border-radius:15px;padding:12px}.stat .label{font-size:11px;color:var(--muted)}.stat strong{font-size:25px;line-height:1.2;display:block;color:var(--green);margin:4px 0}.stat small{font-size:10px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.progress{height:8px;background:#293e57;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--green2),#8bf3c9);border-radius:20px;transition:width .3s}
@@ -30,31 +30,11 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}input,se
 .auto-result b{display:block;color:var(--green);font-size:17px}.auto-result small{font-size:10px;color:var(--muted)}
 @media(max-width:420px){.auto-result{grid-template-columns:repeat(2,1fr)}}
 
-
-/* Projeto Shape Pro — fundo animado premium */
-body{position:relative;isolation:isolate;background:#050d17;}
-body::before{content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;background:
- radial-gradient(circle at 18% 24%,rgba(55,224,163,.20),transparent 24%),
- radial-gradient(circle at 82% 18%,rgba(65,145,255,.17),transparent 25%),
- radial-gradient(circle at 70% 78%,rgba(35,190,145,.14),transparent 28%),
- radial-gradient(circle at 20% 85%,rgba(95,120,255,.11),transparent 24%),
- linear-gradient(135deg,#050d17 0%,#091827 48%,#07101d 100%);
- background-size:140% 140%;animation:shapeAurora 22s ease-in-out infinite alternate;will-change:background-position,filter;}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:radial-gradient(rgba(190,255,231,.35) .7px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%);}
-@keyframes shapeAurora{0%{background-position:0% 0%;filter:hue-rotate(0deg)}50%{background-position:65% 35%;filter:hue-rotate(12deg)}100%{background-position:100% 80%;filter:hue-rotate(-8deg)}}
-.card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;}
-.card:hover{border-color:#39745f;box-shadow:0 18px 55px rgba(0,0,0,.34),0 0 24px rgba(55,224,163,.07);}
-.logo{animation:logoPulse 4s ease-in-out infinite;}
-@keyframes logoPulse{0%,100%{box-shadow:0 8px 25px #19c58b35}50%{box-shadow:0 8px 32px #19c58b70,0 0 18px #37e0a322}}
-.nav button,.btn{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;}
-.nav button:active,.btn:active{transform:scale(.97);filter:brightness(1.12)}
-@media(prefers-reduced-motion:reduce){body::before,.logo{animation:none!important}.card,.nav button,.btn{transition:none!important}}
-
 </style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><div class="logo">⚡</div><div><h1>Projeto Shape</h1><div class="sub">Sua evolução. Seu ritmo. Seus resultados.</div></div></div><span class="status">PRO • PESSOAL</span></header>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>Projeto Shape</h1><div class="sub">Sua evolução. Seu ritmo. Seus resultados.</div></div></div><div class="profile-switch"><select id="profileSwitcher" aria-label="Selecionar perfil" onchange="switchProfile(this.value)"></select><button class="btn" type="button" onclick="createProfile()">＋ Perfil</button><span class="status">PRO • PESSOAL</span></div></header>
 <nav class="nav">
 <button class="active" data-tab="home">⌂ Visão geral</button><button data-tab="nutrition">🥗 Nutrição</button><button data-tab="training">🏋️ Treinos</button><button data-tab="hydration">💧 Hidratação</button><button data-tab="progress">📈 Evolução</button><button data-tab="assistant">✨ Shape IA</button><button data-tab="settings">⚙️ Perfil</button>
 </nav>
@@ -108,8 +88,17 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <button class="btn primary full" onclick="addFood()">＋ Salvar no diário</button><p class="notice">Informe os valores do rótulo ou de uma fonte confiável. As quantidades variam conforme marca, preparo e porção.</p></div>
 <div class="card"><h2>Foto da refeição</h2><p class="notice">Escolha ou tire uma foto para visualizar. A estimativa automática por IA será habilitada quando conectarmos o serviço de IA com segurança.</p><input type="file" id="mealPhoto" accept="image/*" capture="environment"><img id="mealPreview" class="photo hide"></div>
 </div><div>
-<div class="card"><h2>Resumo de hoje</h2><div class="stats"><div class="stat"><div class="label">Energia</div><strong id="nutKcal">0</strong><small>kcal</small></div><div class="stat"><div class="label">Proteína</div><strong id="nutP">0g</strong><small>total</small></div></div><div class="divider"></div><div class="macro"><span>Meta de calorias</span><b id="nutGoal">0 / 2.000 kcal</b><div class="progress"><i id="nutBar"></i></div></div><h3>Seus registros de hoje</h3><div id="foodList" class="empty">Nenhum alimento registrado ainda.</div></div>
+<div class="card"><h2>Resumo de hoje</h2><div class="stats"><div class="stat"><div class="label">Energia</div><strong id="nutKcal">0</strong><small>kcal</small></div><div class="stat"><div class="label">Proteína</div><strong id="nutP">0g</strong><small>total</small></div></div><div class="divider"></div><div class="macro"><span>Metas diárias</span><b id="nutGoal">0 / 2.300 kcal</b><small class="tiny" id="macroGoals">Proteína 145 g · Carboidratos 290 g · Gorduras 65 g</small><div class="progress"><i id="nutBar"></i></div></div><h3>Seus registros de hoje</h3><div id="foodList" class="empty">Nenhum alimento registrado ainda.</div></div>
 <div class="card"><h2>Planejamento alimentar</h2><p class="notice">Escreva uma ideia de refeições para o dia. Isso é um bloco de organização, não uma prescrição nutricional.</p><textarea id="mealPlan" placeholder="Café da manhã: ...&#10;Almoço: ...&#10;Lanche: ..."></textarea><button class="btn" onclick="saveText('mealPlan','mealPlan')">Salvar planejamento</button></div>
+<div class="card"><div class="eyebrow">Seu plano inicial</div><h2>Cardápio de recomposição</h2>
+<p class="notice">Porções em gramas; arroz, feijão, carnes e batata pesados depois de preparados. Valores nutricionais variam conforme marca e preparo. Use o diário para conferir o total real.</p>
+<div class="listrow"><div><b>07h · Café da manhã</b><small>2 ovos · pão integral 50 g · banana 100 g · aveia 30 g</small></div></div>
+<div class="listrow"><div><b>10h · Lanche</b><small>Iogurte natural 170 g · aveia 20 g · mamão 150 g · leite 250 ml</small></div></div>
+<div class="listrow"><div><b>12h · Almoço</b><small>Arroz 180 g · feijão 100 g · frango 120 g · salada 150 g · azeite 5 g</small></div></div>
+<div class="listrow"><div><b>16h · Pré-treino</b><small>2 fatias de pão integral · banana 1 un. · pasta de amendoim 10 g</small></div></div>
+<div class="listrow"><div><b>19h30 · Jantar</b><small>Tilápia 150 g · batata cozida 250 g · legumes 150 g · azeite 5 g</small></div></div>
+<div class="listrow"><div><b>21h30 · Complemento</b><small>Castanhas ou amendoim 15 g</small></div></div>
+<p class="notice">Este cardápio é uma base ilustrativa, não garante sozinho o fechamento exato de 2.300 kcal e dos macros. Registre os alimentos e ajuste porções conforme o total do diário.</p></div>
 </div></div>
 </section>
 
@@ -150,19 +139,38 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </section>
 
 <section id="settings" class="page">
-<div class="layout equal"><div class="card"><div class="eyebrow">Personalização</div><h2>Perfil e objetivos</h2><label>Nome (opcional)</label><input id="profileName" placeholder="Seu nome"><div class="fieldrow"><div><label>Idade</label><input id="profileAge" type="number" min="1" placeholder="Anos"></div><div><label>Altura (cm)</label><input id="profileHeight" type="number" min="1" placeholder="Ex.: 168"></div></div><div class="fieldrow"><div><label>Peso atual (kg)</label><input id="profileWeight" type="number" step=".1"></div><div><label>Meta de peso (kg)</label><input id="profileGoal" type="number" step=".1"></div></div><label>Objetivo principal</label><select id="profileObjective"><option>Saúde e condicionamento</option><option>Ganho de massa muscular</option><option>Redução de gordura corporal</option><option>Manutenção</option></select><div class="divider"></div><h3>Calculadora de gasto calórico</h3>
+<div class="layout equal"><div class="card"><div class="eyebrow">Personalização</div><h2>Perfil e objetivos</h2><label>Nome (opcional)</label><input id="profileName" placeholder="Seu nome"><div class="fieldrow"><div><label>Idade</label><input id="profileAge" type="number" min="1" placeholder="Anos"></div><div><label>Altura (cm)</label><input id="profileHeight" type="number" min="1" placeholder="Ex.: 168"></div></div><div class="fieldrow"><div><label>Peso atual (kg)</label><input id="profileWeight" type="number" step=".1"></div><div><label>Meta de peso (kg)</label><input id="profileGoal" type="number" step=".1"></div></div><label>Objetivo principal</label><select id="profileObjective"><option>Recomposição corporal</option><option>Saúde e condicionamento</option><option>Ganho de massa muscular</option><option>Redução de gordura corporal</option><option>Manutenção</option></select><div class="divider"></div><h3>Calculadora de gasto calórico</h3>
 <div class="fieldrow"><div><label>Sexo usado na fórmula</label><select id="calcSex"><option value="">Selecione</option><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
-<div><label>Nível de atividade</label><select id="calcActivity"><option value="1.2">Sedentário</option><option value="1.375">Leve (1–3 dias/semana)</option><option value="1.55" selected>Moderado (3–5 dias/semana)</option><option value="1.725">Alto (6–7 dias/semana)</option><option value="1.9">Muito alto</option></select></div></div>
+<div><label>Nível de atividade</label><select id="calcActivity"><option value="1.2">Sedentário (sem treino regular)</option><option value="1.375">Leve (1–3 dias/semana)</option><option value="1.55" selected>Musculação 6x/semana + rotina sedentária</option><option value="1.725">Muito ativo fora da academia</option><option value="1.9">Muito alto</option></select></div></div>
 <button class="btn" onclick="calculateTargets()">Calcular minhas metas</button>
 <div id="calcTargetResult" class="notice" style="margin-top:9px">Preencha idade, altura e peso acima para estimar seu gasto diário.</div>
-<div class="divider"></div><h3>Metas diárias</h3><div class="fieldrow"><div><label>Calorias (kcal)</label><input id="goalKcal" type="number" min="1" value="2000"></div><div><label>Proteína (g)</label><input id="goalProtein" type="number" min="1" value="130"></div></div><label>Água (ml)</label><input id="goalWater" type="number" min="1" value="2000"><button class="btn primary full" onclick="saveProfile()">Salvar configurações</button><p class="notice">Metas de calorias, proteína e água são ajustáveis. Não substituem avaliação individual de nutricionista ou profissional de saúde.</p></div>
-<div class="card"><h2>Seus dados e privacidade</h2><p class="notice">Esta versão funciona no navegador e guarda registros localmente neste aparelho. Não há login nem sincronização automática na nuvem. Limpar os dados do navegador pode apagar seu histórico.</p><div class="btnrow"><button class="btn primary" onclick="backup()">⬇ Exportar backup</button><button class="btn" onclick="$('restoreFile').click()">Restaurar backup</button><input id="restoreFile" class="hide" type="file" accept="application/json"></div><div class="divider"></div><h3>Sobre o Projeto Shape</h3><p class="tiny">Versão profissional de uso pessoal • interface responsiva • registros locais • backup manual.</p><button class="btn danger full" onclick="wipeData()">Apagar todos os dados deste navegador</button></div></div>
+<div class="divider"></div><h3>Metas diárias</h3><div class="fieldrow"><div><label>Calorias (kcal)</label><input id="goalKcal" type="number" min="1" value="2300"></div><div><label>Proteína (g)</label><input id="goalProtein" type="number" min="1" value="145"></div></div><div class="fieldrow"><div><label>Carboidratos (g)</label><input id="goalCarbs" type="number" min="1" value="290"></div><div><label>Gorduras (g)</label><input id="goalFat" type="number" min="1" value="65"></div></div><label>Água (ml)</label><input id="goalWater" type="number" min="1" value="2000"><button class="btn primary full" onclick="saveProfile()">Salvar configurações</button><p class="notice">Metas de calorias, proteína e água são ajustáveis. Não substituem avaliação individual de nutricionista ou profissional de saúde.</p></div>
+<div class="card"><h2>Seus dados e privacidade</h2><p class="notice">Cada perfil tem dieta, treinos, peso, fotos e histórico separados neste navegador e aparelho. Não há login nem sincronização automática entre celulares. Para cada pessoa usar em outro aparelho, será necessário configurar sincronização em nuvem com login.</p><div class="btnrow"><button class="btn primary" onclick="backup()">⬇ Exportar backup</button><button class="btn" onclick="$('restoreFile').click()">Restaurar backup</button><input id="restoreFile" class="hide" type="file" accept="application/json"></div><div class="divider"></div><h3>Sobre o Projeto Shape</h3><p class="tiny">Versão profissional de uso pessoal • interface responsiva • registros locais • backup manual.</p><button class="btn danger full" onclick="wipeData()">Apagar todos os dados deste navegador</button></div></div>
 </section>
 </main><div class="bottomnote">PROJETO SHAPE • FOCO, CONSTÂNCIA E EVOLUÇÃO</div>
 </div>
 <script>
-const $=id=>document.getElementById(id), key=k=>'shapepro_'+k;
+const $=id=>document.getElementById(id);
+const PROFILE_INDEX='shapepro_profiles', ACTIVE_PROFILE='shapepro_active_profile';
+let activeProfileId=localStorage.getItem(ACTIVE_PROFILE)||'main';
+const key=k=>'shapepro_'+activeProfileId+'_'+k;
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(key(k))??JSON.stringify(d))}catch{return d}},write=(k,v)=>localStorage.setItem(key(k),JSON.stringify(v));
+function initProfiles(){
+ let profiles;try{profiles=JSON.parse(localStorage.getItem(PROFILE_INDEX)||'null')}catch{}
+ if(!Array.isArray(profiles)||!profiles.length){
+  profiles=[{id:'main',name:'Meu perfil'}];
+  // Migra os dados da versão individual anterior sem apagar os registros existentes.
+  for(let i=0;i<localStorage.length;i++){let old=localStorage.key(i);if(old&&old.startsWith('shapepro_')&&!['shapepro_profiles','shapepro_active_profile'].includes(old)&&!/^shapepro_[a-z0-9]+_/.test(old)){let suffix=old.slice('shapepro_'.length);if(suffix) localStorage.setItem('shapepro_main_'+suffix,localStorage.getItem(old));}}
+  localStorage.setItem(PROFILE_INDEX,JSON.stringify(profiles));
+ }
+ if(!profiles.some(x=>x.id===activeProfileId))activeProfileId=profiles[0].id;
+ localStorage.setItem(ACTIVE_PROFILE,activeProfileId);
+ renderProfileSwitcher();
+}
+function renderProfileSwitcher(){let profiles=JSON.parse(localStorage.getItem(PROFILE_INDEX)||'[]'),sel=$('profileSwitcher');if(!sel)return;sel.innerHTML=profiles.map(x=>`<option value="${safe(x.id)}">${safe(x.name)}</option>`).join('');sel.value=activeProfileId;}
+function switchProfile(id){let profiles=JSON.parse(localStorage.getItem(PROFILE_INDEX)||'[]');if(!profiles.some(x=>x.id===id))return;activeProfileId=id;localStorage.setItem(ACTIVE_PROFILE,id);renderProfileSwitcher();render();renderLifts();$('mealPlan').value=read('mealPlan','');$('chatLog').innerHTML=read('chatNotes',[]).map(x=>`<div class="bubble me">${safe(x.text)}</div>`).join('')||'<div class="bubble">Anotações deste perfil aparecerão aqui.</div>';resetTimer();}
+function createProfile(){let name=prompt('Nome da pessoa para criar um perfil separado:');if(!name||!name.trim())return;name=name.trim().slice(0,32);let profiles=JSON.parse(localStorage.getItem(PROFILE_INDEX)||'[]');if(profiles.length>=10)return alert('Limite de 10 perfis neste aparelho.');let id='u'+Date.now().toString(36);profiles.push({id,name});localStorage.setItem(PROFILE_INDEX,JSON.stringify(profiles));let starter=localStorage.getItem('shapepro_main_workouts');if(starter)localStorage.setItem('shapepro_'+id+'_workouts',starter);activeProfileId=id;localStorage.setItem(ACTIVE_PROFILE,id);renderProfileSwitcher();render();renderLifts();$('mealPlan').value='';$('chatLog').innerHTML='<div class="bubble">Perfil novo criado. Configure seus dados, dieta e metas na aba Perfil.</div>';tab('settings');alert('Perfil de '+name+' criado! Os registros ficarão separados dos demais perfis neste aparelho.');}
+
 const day=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dateBR=()=>new Date().toLocaleDateString('pt-BR');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -173,11 +181,11 @@ function dailyWater(){let w=read('water',{day:day(),total:0,entries:[]});return 
 function totals(){let a=dailyMeals();return {k:a.reduce((s,x)=>s+x.k,0),p:a.reduce((s,x)=>s+x.p,0),c:a.reduce((s,x)=>s+x.c,0),f:a.reduce((s,x)=>s+x.f,0)}}
 function ring(el,pct){$(el).style.setProperty('--pct',Math.min(100,Math.max(0,pct))+'%')}
 function render(){
-let p=read('profile',{}),t=totals(),w=dailyWater(),gk=+p.kcal||2000,gp=+p.protein||130,gw=+p.water||2000,logs=read('progress',[]);
+let p=read('profile',{}),t=totals(),w=dailyWater(),gk=+p.kcal||2300,gp=+p.protein||145,gc=+p.carbs||290,gf=+p.fat||65,gw=+p.water||2500,logs=read('progress',[]);
 $('todayLabel').textContent=dateBR();$('welcome').textContent=p.name?'Bem-vindo de volta, '+p.name+'.':'Seu próximo nível começa hoje.';
 $('dashWeight').textContent=p.weight||logs.at(-1)?.weight||'—';$('dashCalories').textContent=Math.round(t.k);$('dashCalGoal').textContent='meta '+gk+' kcal';$('dashProtein').textContent=t.p.toFixed(0)+' g';$('dashProteinGoal').textContent='meta '+gp+' g';$('dashWater').textContent=w.total+' ml';$('dashWaterGoal').textContent='meta '+gw+' ml';
 let pct=t.k/gk*100;$('ringPct').textContent=Math.round(pct)+'%';ring('calRing',pct);$('calSummary').textContent=Math.round(t.k)+' de '+gk+' kcal';$('calProgress').style.width=Math.min(100,pct)+'%';$('sumProtein').textContent=t.p.toFixed(1)+'g';$('sumCarbs').textContent=t.c.toFixed(1)+'g';$('sumFat').textContent=t.f.toFixed(1)+'g';
-$('nutKcal').textContent=Math.round(t.k);$('nutP').textContent=t.p.toFixed(1)+'g';$('nutGoal').textContent=Math.round(t.k)+' / '+gk+' kcal';$('nutBar').style.width=Math.min(100,pct)+'%';
+$('nutKcal').textContent=Math.round(t.k);$('nutP').textContent=t.p.toFixed(1)+'g';$('nutGoal').textContent=Math.round(t.k)+' / '+gk+' kcal';$('macroGoals').textContent='Proteína '+gp+' g · Carboidratos '+gc+' g · Gorduras '+gf+' g';$('nutBar').style.width=Math.min(100,pct)+'%';
 $('foodList').innerHTML=dailyMeals().map((x,i)=>`<div class="foodrow"><div><b>${safe(x.name)}</b><small>${safe(x.meal)} · ${safe(x.portion||'porção não informada')} ${x.time?'· '+safe(x.time):''}</small><small>${x.k} kcal · P ${x.p}g · C ${x.c}g · G ${x.f}g</small></div><button class="btn danger small" onclick="deleteFood(${i})">Excluir</button></div>`).join('')||'<div class="empty">Nenhum alimento registrado ainda.</div>';
 let habits=read('habits',{});document.querySelectorAll('[data-habit]').forEach(c=>c.checked=!!habits[day()]?.[c.dataset.habit]);let count=Object.values(habits[day()]||{}).filter(Boolean).length;$('habitCount').textContent=count+' de 4 concluídos';
 let workouts=read('workouts',{});$('workoutList').innerHTML=Object.entries(workouts).map(([d,x])=>`<div class="listrow"><div><b>${safe(d)} · ${safe(x.group)}</b><small>${safe(x.exercises).replace(/\n/g,' · ')}</small></div><button class="btn danger small" onclick="deleteWorkout('${safe(d)}')">Excluir</button></div>`).join('')||'<div class="empty">Nenhum treino planejado.</div>';
@@ -189,7 +197,7 @@ $('progressList').innerHTML=logs.slice().reverse().map(x=>`<div class="listrow">
 let recent=logs.slice(-8),vals=recent.map(x=>x.weight),min=Math.min(...vals,0),max=Math.max(...vals,1),range=Math.max(1,max-min);$('weightChart').innerHTML=recent.map(x=>`<div class="barcol"><div class="bar" style="height:${Math.max(5,(x.weight-min+range*.15)/(range*1.15)*100)}%"></div><small>${safe(x.date.slice(0,5))}</small></div>`).join('')||'<div class="empty">Sem dados para o gráfico.</div>';
 let goal=+p.goal||0;$('goalWeight').textContent=goal?goal+' kg':'—';let current=+(p.weight||logs.at(-1)?.weight||0);$('goalDistance').textContent=goal&&current?'Faltam '+Math.abs(goal-current).toFixed(1)+' kg para a meta.':'Defina sua meta no perfil.';
 $('photoGallery').innerHTML=read('photos',[]).slice().reverse().map(x=>`<div class="listrow"><div><b>${safe(x.caption||'Foto de evolução')}</b><small>${safe(x.date)}</small></div></div>`).join('');
-$('profileName').value=p.name||'';$('profileAge').value=p.age||'';$('profileHeight').value=p.height||'';$('profileWeight').value=p.weight||'';$('profileGoal').value=p.goal||'';$('profileObjective').value=p.objective||'Saúde e condicionamento';$('goalKcal').value=gk;$('goalProtein').value=gp;$('goalWater').value=gw;
+$('profileName').value=p.name||'';$('profileAge').value=p.age||'';$('profileHeight').value=p.height||'';$('profileWeight').value=p.weight||'';$('profileGoal').value=p.goal||'';$('profileObjective').value=p.objective||'Saúde e condicionamento';$('goalKcal').value=gk;$('goalProtein').value=gp;$('goalCarbs').value=gc;$('goalFat').value=gf;$('goalWater').value=gw;
 }
 function addFood(){let name=$('foodName').value.trim();if(!name)return alert('Digite o nome do alimento.');let a=read('foods',[]);a.push({name,meal:$('foodMeal').value,portion:$('foodPortion').value,k:+$('foodKcal').value||0,p:+$('foodP').value||0,c:+$('foodC').value||0,f:+$('foodF').value||0,time:$('foodTime').value,day:day()});write('foods',a);['foodName','foodPortion','foodKcal','foodP','foodC','foodF','foodTime'].forEach(id=>$(id).value='');render()}
 function deleteFood(i){let a=read('foods',[]),n=0;for(let j=0;j<a.length;j++){if(a[j].day===day()){if(n===i){a.splice(j,1);break}n++}}write('foods',a);render()}
@@ -202,12 +210,12 @@ function renderExercises(){let q=$('exerciseSearch').value.toLowerCase();$('exer
 function appendExercise(x){$('workExercises').value+=($('workExercises').value?'\n':'')+x+' — 3 x 10'}
 function addWater(){quickWater(Math.max(1,+$('waterCup').value||250))}function quickWater(ml){let w=dailyWater();w.total+=ml;w.entries.push(ml);write('water',w);let h=read('waterHistory',[]),idx=h.findIndex(x=>x.date===dateBR());if(idx<0)h.push({date:dateBR(),total:w.total});else h[idx].total=w.total;write('waterHistory',h);render()}function undoWater(){let w=dailyWater(),last=w.entries.pop();if(!last)return;w.total=Math.max(0,w.total-last);write('water',w);let h=read('waterHistory',[]),idx=h.findIndex(x=>x.date===dateBR());if(idx>=0)h[idx].total=w.total;write('waterHistory',h);render()}
 function addProgress(){let weight=+$('weight').value;if(!weight)return alert('Informe o peso.');let a=read('progress',[]);a.push({weight,waist:$('waist').value,chest:$('chest').value,arm:$('arm').value,note:$('progressNote').value,date:dateBR()});write('progress',a);let p=read('profile',{});p.weight=weight;write('profile',p);['weight','waist','chest','arm','progressNote'].forEach(id=>$(id).value='');render()}
-function saveProfile(){let p={name:$('profileName').value,age:$('profileAge').value,height:$('profileHeight').value,weight:$('profileWeight').value,goal:$('profileGoal').value,objective:$('profileObjective').value,kcal:$('goalKcal').value,protein:$('goalProtein').value,water:$('goalWater').value};write('profile',p);render();alert('Perfil atualizado neste aparelho!')}
+function saveProfile(){let p={name:$('profileName').value,age:$('profileAge').value,height:$('profileHeight').value,weight:$('profileWeight').value,goal:$('profileGoal').value,objective:$('profileObjective').value,kcal:$('goalKcal').value,protein:$('goalProtein').value,carbs:$('goalCarbs').value,fat:$('goalFat').value,water:$('goalWater').value};write('profile',p);render();alert('Perfil atualizado neste aparelho!')}
 function saveText(id,k){write(k,$(id).value);alert('Planejamento salvo!')}
 function sendChat(){let v=$('chatInput').value.trim();if(!v)return;let a=read('chatNotes',[]);a.push({text:v,date:new Date().toLocaleString('pt-BR')});write('chatNotes',a);$('chatLog').innerHTML+=`<div class="bubble me">${safe(v)}</div><div class="bubble">Anotação salva no aparelho. A IA ainda não está conectada.</div>`;$('chatInput').value=''}
-function backup(){let data={};Object.keys(localStorage).filter(k=>k.startsWith('shapepro_')).forEach(k=>data[k]=localStorage.getItem(k));let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='projeto-shape-backup.json';a.click();URL.revokeObjectURL(u)}
+function backup(){let data={};Object.keys(localStorage).filter(k=>k.startsWith('shapepro_'+activeProfileId+'_')).forEach(k=>data[k]=localStorage.getItem(k));data[PROFILE_INDEX]=localStorage.getItem(PROFILE_INDEX);data[ACTIVE_PROFILE]=activeProfileId;let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='projeto-shape-backup.json';a.click();URL.revokeObjectURL(u)}
 $('restoreFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);Object.entries(d).forEach(([k,v])=>{if(k.startsWith('shapepro_'))localStorage.setItem(k,v)});render();alert('Backup restaurado!')}catch{alert('Não foi possível ler esse backup.')}};r.readAsText(f)};
-function wipeData(){if(confirm('Tem certeza que deseja apagar todos os dados salvos neste navegador? Faça backup antes.')){Object.keys(localStorage).filter(k=>k.startsWith('shapepro_')).forEach(k=>localStorage.removeItem(k));render()}}
+function wipeData(){if(confirm('Apagar somente os dados do perfil atualmente selecionado? Os outros perfis não serão afetados. Faça backup antes.')){Object.keys(localStorage).filter(k=>k.startsWith('shapepro_'+activeProfileId+'_')).forEach(k=>localStorage.removeItem(k));render();renderLifts();$('mealPlan').value='';alert('Dados deste perfil apagados. Os demais perfis continuam intactos.')}}
 function preview(input,img){$(input).onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{$(img).src=r.result;$(img).classList.remove('hide')};r.readAsDataURL(f)}}
 preview('mealPhoto','mealPreview');preview('bodyPhoto','bodyPreview');
 function savePhoto(){let src=$('bodyPreview').src;if(!src||src==='')return alert('Escolha uma foto primeiro.');let a=read('photos',[]);a.push({caption:$('photoCaption').value,date:dateBR()});write('photos',a);$('photoCaption').value='';render();alert('Legenda da foto registrada. A imagem permanece na visualização deste navegador enquanto a página estiver aberta; para guardar a imagem permanentemente, mantenha-a também no app Fotos.')}
@@ -248,8 +256,9 @@ function calculateTargets(){
  let bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161),tdee=bmr*act,obj=$('profileObjective').value;
  let target=tdee;
  if(obj==='Redução de gordura corporal')target=tdee*.90;
+ if(obj==='Recomposição corporal')target=tdee*.90;
  if(obj==='Ganho de massa muscular')target=tdee*1.08;
- let protein=w*(obj==='Redução de gordura corporal'?1.8:1.6);
+ let protein=w*(obj==='Redução de gordura corporal'||obj==='Recomposição corporal'?2:1.6);
  $('calcTargetResult').innerHTML=`Metabolismo basal estimado: <b>${Math.round(bmr)} kcal/dia</b><br>Gasto diário estimado: <b>${Math.round(tdee)} kcal/dia</b><br>Meta inicial sugerida para ${safe(obj.toLowerCase())}: <b>${Math.round(target)} kcal/dia</b><br>Proteína de referência: <b>${Math.round(protein)} g/dia</b><p class="notice">Estimativa pela fórmula Mifflin–St Jeor com fator de atividade selecionado. Não é avaliação clínica nem prescrição. Ajuste com profissional, especialmente se houver condição de saúde.</p><button class="btn primary" onclick="applyTargets(${Math.round(target)},${Math.round(protein)})">Aplicar metas no perfil</button>`;
 }
 function applyTargets(k,p){$('goalKcal').value=k;$('goalProtein').value=p;saveProfile()}
@@ -264,6 +273,25 @@ function renderLifts(){
  $('liftHistory').innerHTML=a.map(x=>`<div class="listrow"><div><b>${safe(x.name)} · ${x.load} kg</b><small>${x.sets} séries × ${x.reps} reps · ${safe(x.date)}</small></div></div>`).join('')||'<div class="empty">Seus registros de carga aparecerão aqui.</div>';
 }
 
-$('dbFood').onchange=calcFoodDB;renderExercises();render();renderLifts();calcFoodDB();showTimer();$('mealPlan').value=read('mealPlan','');
+(function setupShapePlan(){
+ let p=read('profile',{});
+ // Preenche somente campos ausentes do perfil principal; nunca sobrescreve ajustes existentes.
+ const defaults={age:'24',height:'168',weight:'73',objective:'Recomposição corporal',kcal:'2300',protein:'145',carbs:'290',fat:'65',water:'2500'};
+ if(activeProfileId==='main'){let changed=false;for(const [k,v] of Object.entries(defaults)){if(p[k]===undefined||p[k]===''){p[k]=v;changed=true}}if(changed)write('profile',p);}
+ const plan={
+ 'Segunda-feira':{group:'PUSH A · Peito prioritário',exercises:'Supino reto — 3 x 6–10\nSupino inclinado com halteres — 3 x 8–12\nCrossover — 2 x 12–15\nDesenvolvimento máquina — 3 x 8–12\nElevação lateral — 3 x 12–15\nTríceps corda — 3 x 10–15'},
+ 'Terça-feira':{group:'PULL A · Costas prioritárias',exercises:'Puxada frontal — 3 x 8–12\nRemada curvada — 3 x 8–10\nRemada baixa — 3 x 10–12\nPullover na polia — 2 x 12–15\nRosca direta — 3 x 8–12\nRosca martelo — 2 x 10–12'},
+ 'Quarta-feira':{group:'LEGS A · Quadríceps',exercises:'Agachamento livre — 3 x 6–10\nLeg press — 3 x 10–12\nCadeira extensora — 3 x 12–15\nMesa flexora — 3 x 10–12\nPanturrilha em pé — 4 x 12–15'},
+ 'Quinta-feira':{group:'PUSH B · Ombros prioritários',exercises:'Supino inclinado máquina — 3 x 8–12\nSupino reto com halteres — 2 x 10–12\nDesenvolvimento com halteres — 3 x 8–12\nElevação lateral na polia — 3 x 12–15\nCrucifixo inverso — 2 x 12–15\nTríceps francês — 3 x 10–12\nTríceps unilateral — 2 x 12–15'},
+ 'Sexta-feira':{group:'PULL B · Costas e espessura',exercises:'Puxada neutra — 3 x 10–12\nRemada articulada — 3 x 8–12\nRemada unilateral — 2 x 10–12\nCrucifixo inverso — 3 x 12–15\nRosca Scott — 3 x 10–12\nRosca alternada — 2 x 10–12'},
+ 'Sábado':{group:'LEGS B · Posterior e glúteos',exercises:'Levantamento terra romeno — 3 x 8–10\nMesa flexora — 3 x 10–12\nCadeira flexora — 2 x 12–15\nAgachamento búlgaro — 2 x 10 cada perna\nCadeira abdutora — 2 x 12–15\nPanturrilha sentada — 4 x 12–15'}
+ };
+ let existing=read('workouts',{});
+ if(!Object.keys(existing).length){write('workouts',plan)}
+ if(!read('mealPlan','')){
+  write('mealPlan','META INICIAL: aproximadamente 2.300 kcal | Proteína 145 g | Carboidratos 290 g | Gorduras 65 g | Água 2.500 ml\n\n07h Café: 2 ovos, pão integral 50 g, banana 100 g, aveia 30 g.\n10h Lanche: iogurte natural 170 g, aveia 20 g, mamão 150 g, leite 250 ml.\n12h Almoço: arroz cozido 180 g, feijão 100 g, frango 120 g, salada 150 g, azeite 5 g.\n16h Pré-treino: 2 fatias de pão integral, 1 banana, pasta de amendoim 10 g.\n19h30 Jantar: tilápia 150 g, batata cozida 250 g, legumes 150 g, azeite 5 g.\n21h30 Complemento: castanhas ou amendoim 15 g.\n\nCardápio de referência: registre os alimentos no diário para conferir calorias e macros reais. Ajuste com nutricionista conforme evolução e saúde.');
+ }
+})();
+initProfiles();$('dbFood').onchange=calcFoodDB;renderExercises();render();renderLifts();calcFoodDB();showTimer();$('mealPlan').value=read('mealPlan','');$('chatLog').innerHTML=read('chatNotes',[]).map(x=>`<div class="bubble me">${safe(x.text)}</div>`).join('')||'<div class="bubble">Olá! As anotações deste perfil ficam separadas.</div>';
 </script>
 </body></html>
