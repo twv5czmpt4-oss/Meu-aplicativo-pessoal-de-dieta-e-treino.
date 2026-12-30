@@ -46,7 +46,10 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}input,se
 <div class="stat"><div class="label">Calorias consumidas</div><strong id="dashCalories">0</strong><small id="dashCalGoal">meta diária</small></div>
 <div class="stat"><div class="label">Proteína consumida</div><strong id="dashProtein">0 g</strong><small id="dashProteinGoal">meta diária</small></div>
 <div class="stat"><div class="label">Água consumida</div><strong id="dashWater">0 ml</strong><small id="dashWaterGoal">meta diária</small></div>
+<div class="stat"><div class="label">Calorias gastas no cardio</div><strong id="dashCardioCalories">0</strong><small>kcal • somente cardio de hoje</small></div>
+<div class="stat"><div class="label">Tempo de cardio</div><strong id="dashCardioMinutes">0 min</strong><small>minutos registrados hoje</small></div>
 </div>
+<div class="card"><div class="eyebrow">Recuperação e movimento</div><h2>Sono, passos e energia</h2><p class="notice">Registre seus dados do dia para acompanhar a recuperação junto com alimentação e treino.</p><div class="fieldrow three"><div><label>Horas de sono</label><input id="wellSleep" type="number" min="0" max="24" step="0.5" placeholder="Ex.: 7.5"></div><div><label>Passos do dia</label><input id="wellSteps" type="number" min="0" step="1" placeholder="Ex.: 8000"></div><div><label>Energia (1–5)</label><select id="wellEnergy"><option value="">Escolha</option><option value="1">1 • Muito baixa</option><option value="2">2 • Baixa</option><option value="3">3 • Normal</option><option value="4">4 • Boa</option><option value="5">5 • Ótima</option></select></div></div><label>Observação (opcional)</label><input id="wellNote" placeholder="Ex.: acordei descansado, pernas cansadas..."><button class="btn primary full" onclick="saveWellness()">Salvar acompanhamento de hoje</button><div class="divider"></div><h3>Últimos registros</h3><div id="wellnessHistory" class="empty">Seus registros aparecerão aqui.</div></div>
 <div class="layout two">
 <div>
 <div class="card"><h2>Resumo nutricional</h2><div class="ringwrap"><div class="ring" id="calRing"><div><b id="ringPct">0%</b><small>calorias</small></div></div><div style="flex:1"><b id="calSummary">0 de 2.000 kcal</b><div class="progress"><i id="calProgress"></i></div><div class="tiny">Acompanhe sua meta diária sem tratar estimativas como valores exatos.</div></div></div><div class="divider"></div><div class="grid3"><div class="macro"><span>Proteína</span><b id="sumProtein">0g</b></div><div class="macro"><span>Carboidrato</span><b id="sumCarbs">0g</b></div><div class="macro"><span>Gordura</span><b id="sumFat">0g</b></div></div></div>
@@ -63,19 +66,15 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}input,se
 <div class="card auto-food">
 <div class="eyebrow">Ferramenta automática</div><h2>Calculadora de alimentos</h2>
 <p class="notice">Escolha um alimento da lista e informe a quantidade em gramas. Os valores são estimativas médias e podem variar conforme marca e preparo.</p>
+<div class="fieldrow">
+<div><label>Buscar alimento</label><input id="dbSearch" type="search" placeholder="Digite: frango, banana, whey..." oninput="renderFoodOptions()"></div>
+<div><label>Categoria</label><select id="dbCategory" onchange="renderFoodOptions()"><option value="Todas">Todas as categorias</option><option>Proteínas</option><option>Carboidratos</option><option>Frutas</option><option>Legumes e verduras</option><option>Laticínios</option><option>Gorduras e sementes</option><option>Suplementos</option><option>Outros</option></select></div>
+</div>
 <div class="auto-food-grid">
-<div><label>Alimento</label><select id="dbFood">
-<option value="">Selecione um alimento</option>
-<option value="arroz">Arroz branco cozido</option><option value="feijao">Feijão cozido</option>
-<option value="frango">Peito de frango grelhado</option><option value="ovo">Ovo inteiro cozido</option>
-<option value="banana">Banana</option><option value="aveia">Aveia em flocos</option>
-<option value="pao">Pão francês</option><option value="batata">Batata-doce cozida</option>
-<option value="macarrao">Macarrão cozido</option><option value="leite">Leite integral</option>
-<option value="patinho">Patinho moído cozido</option><option value="iogurte">Iogurte natural integral</option>
-<option value="whey">Whey protein (pó)</option><option value="azeite">Azeite de oliva</option>
-</select></div>
+<div><label>Alimento (<span id="foodCount">—</span> opções)</label><select id="dbFood"><option value="">Selecione um alimento</option></select></div>
 <div><label>Quantidade (g)</label><input id="dbGrams" type="number" min="1" value="100" oninput="calcFoodDB()"></div>
 </div>
+<p class="notice">Selecione, pesquise e informe a quantidade. A calculadora ajusta calorias e macros automaticamente.</p>
 <div class="auto-result" id="dbResult"><div><b>—</b><small>kcal</small></div><div><b>—</b><small>Proteína</small></div><div><b>—</b><small>Carboidrato</small></div><div><b>—</b><small>Gordura</small></div></div>
 <div class="btnrow"><button class="btn primary" onclick="addFoodFromDB()">＋ Adicionar ao diário</button></div>
 </div>
@@ -111,6 +110,7 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}input,se
 <div id="liftHistory"></div></div>
 <div class="layout two"><div>
 <div class="card"><div class="eyebrow">Treinamento • planejamento</div><h2>Montar treino</h2><div class="fieldrow"><div><label>Dia</label><select id="workDay"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select></div><div><label>Grupo muscular</label><input id="workGroup" placeholder="Ex.: costas e bíceps"></div></div><label>Exercícios (um por linha)</label><textarea id="workExercises" placeholder="Puxada alta — 3 x 10&#10;Remada baixa — 3 x 12&#10;Rosca direta — 3 x 10"></textarea><button class="btn primary full" onclick="saveWorkout()">Salvar treino do dia</button><h3>Minha divisão semanal</h3><div id="workoutList" class="empty">Nenhum treino planejado.</div></div>
+<div class="card"><div class="eyebrow">Cardio • atividade aeróbica</div><h2>Registrar cardio</h2><p class="notice">Anote a modalidade, o tempo realizado e as calorias indicadas pelo aparelho ou relógio. A estimativa pode variar.</p><div class="fieldrow"><div><label>Tipo de cardio</label><select id="cardioType"><option>Esteira — caminhada</option><option>Esteira — corrida</option><option>Bicicleta ergométrica</option><option>Bike ao ar livre</option><option>Elíptico</option><option>Escada / simulador</option><option>Remo ergométrico</option><option>Pular corda</option><option>HIIT</option><option>Caminhada ao ar livre</option><option>Corrida ao ar livre</option><option>Natação</option><option>Outro</option></select></div><div><label>Duração (minutos)</label><input id="cardioDuration" type="number" min="1" placeholder="Ex.: 30"></div></div><div class="fieldrow"><div><label>Calorias gastas (kcal)</label><input id="cardioKcal" type="number" min="0" step="1" placeholder="Ex.: 220"></div><div><label>Intensidade</label><select id="cardioIntensity"><option>Leve</option><option selected>Moderada</option><option>Intensa</option></select></div></div><label>Observações (opcional)</label><input id="cardioNote" placeholder="Ex.: velocidade, distância ou resistência"><button class="btn primary full" onclick="saveCardio()">Registrar cardio</button><h3>Histórico de cardio</h3><div id="cardioList" class="empty">Nenhum cardio registrado.</div></div>
 <div class="card"><h2>Registrar sessão concluída</h2><div class="fieldrow"><div><label>Duração (minutos)</label><input id="sessionDuration" type="number" min="1" placeholder="60"></div><div><label>Esforço percebido (1–10)</label><input id="sessionRpe" type="number" min="1" max="10" placeholder="7"></div></div><label>Resumo / cargas / observações</label><textarea id="sessionNote" placeholder="Como foi o treino? Quais cargas utilizou?"></textarea><button class="btn primary" onclick="saveSession()">Registrar treino concluído</button><h3>Histórico de sessões</h3><div id="sessionList" class="empty">Sem sessões registradas.</div></div>
 </div><div>
 <div class="card"><div class="eyebrow">Ferramenta de treino</div><h2>Cronômetro de descanso</h2><div class="timer" id="timer">01:30</div><div class="fieldrow"><div><label>Tempo em segundos</label><input id="timerInput" type="number" min="1" value="90"></div><div><label>Atalhos</label><select id="timerPreset" onchange="presetTimer()"><option value="60">60 segundos</option><option value="90" selected>90 segundos</option><option value="120">2 minutos</option><option value="180">3 minutos</option></select></div></div><div class="btnrow"><button class="btn primary" onclick="startTimer()">▶ Iniciar</button><button class="btn" onclick="pauseTimer()">Ⅱ Pausar</button><button class="btn" onclick="resetTimer()">↺ Reiniciar</button></div></div>
@@ -145,7 +145,7 @@ label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}input,se
 <button class="btn" onclick="calculateTargets()">Calcular minhas metas</button>
 <div id="calcTargetResult" class="notice" style="margin-top:9px">Preencha idade, altura e peso acima para estimar seu gasto diário.</div>
 <div class="divider"></div><h3>Metas diárias</h3><div class="fieldrow"><div><label>Calorias (kcal)</label><input id="goalKcal" type="number" min="1" value="2300"></div><div><label>Proteína (g)</label><input id="goalProtein" type="number" min="1" value="145"></div></div><div class="fieldrow"><div><label>Carboidratos (g)</label><input id="goalCarbs" type="number" min="1" value="290"></div><div><label>Gorduras (g)</label><input id="goalFat" type="number" min="1" value="65"></div></div><label>Água (ml)</label><input id="goalWater" type="number" min="1" value="2000"><button class="btn primary full" onclick="saveProfile()">Salvar configurações</button><p class="notice">Metas de calorias, proteína e água são ajustáveis. Não substituem avaliação individual de nutricionista ou profissional de saúde.</p></div>
-<div class="card"><h2>Seus dados e privacidade</h2><p class="notice">Cada perfil tem dieta, treinos, peso, fotos e histórico separados neste navegador e aparelho. Não há login nem sincronização automática entre celulares. Para cada pessoa usar em outro aparelho, será necessário configurar sincronização em nuvem com login.</p><div class="btnrow"><button class="btn primary" onclick="backup()">⬇ Exportar backup</button><button class="btn" onclick="$('restoreFile').click()">Restaurar backup</button><input id="restoreFile" class="hide" type="file" accept="application/json"></div><div class="divider"></div><h3>Sobre o Projeto Shape</h3><p class="tiny">Versão profissional de uso pessoal • interface responsiva • registros locais • backup manual.</p><button class="btn danger full" onclick="wipeData()">Apagar todos os dados deste navegador</button></div></div>
+<div class="card"><h2>Seus dados e privacidade</h2><p class="notice">Cada perfil tem dieta, treinos, peso, fotos e histórico separados neste navegador e aparelho. Não há login nem sincronização automática entre celulares. Para cada pessoa usar em outro aparelho, será necessário configurar sincronização em nuvem com login.</p><div class="btnrow"><button class="btn primary" onclick="backup()">⬇ Exportar backup</button><button class="btn" onclick="exportMonthlyReport()">📊 Relatório do mês (CSV)</button><button class="btn" onclick="$('restoreFile').click()">Restaurar backup</button><input id="restoreFile" class="hide" type="file" accept="application/json"></div><div class="divider"></div><h3>Sobre o Projeto Shape</h3><p class="tiny">Versão profissional de uso pessoal • interface responsiva • registros locais • backup manual.</p><button class="btn danger full" onclick="wipeData()">Apagar todos os dados deste navegador</button></div></div>
 </section>
 </main><div class="bottomnote">PROJETO SHAPE • FOCO, CONSTÂNCIA E EVOLUÇÃO</div>
 </div>
@@ -181,16 +181,18 @@ function dailyWater(){let w=read('water',{day:day(),total:0,entries:[]});return 
 function totals(){let a=dailyMeals();return {k:a.reduce((s,x)=>s+x.k,0),p:a.reduce((s,x)=>s+x.p,0),c:a.reduce((s,x)=>s+x.c,0),f:a.reduce((s,x)=>s+x.f,0)}}
 function ring(el,pct){$(el).style.setProperty('--pct',Math.min(100,Math.max(0,pct))+'%')}
 function render(){
-let p=read('profile',{}),t=totals(),w=dailyWater(),gk=+p.kcal||2300,gp=+p.protein||145,gc=+p.carbs||290,gf=+p.fat||65,gw=+p.water||2500,logs=read('progress',[]);
+let p=read('profile',{}),t=totals(),w=dailyWater(),gk=+p.kcal||2300,gp=+p.protein||145,gc=+p.carbs||290,gf=+p.fat||65,gw=+p.water||2500,logs=read('progress',[]),cardioToday=read('cardioSessions',[]).filter(x=>String(x.date||'').split(',')[0]===dateBR()),cardioKcalToday=cardioToday.reduce((s,x)=>s+(+x.kcal||0),0),cardioMinutesToday=cardioToday.reduce((s,x)=>s+(+x.duration||0),0);
 $('todayLabel').textContent=dateBR();$('welcome').textContent=p.name?'Bem-vindo de volta, '+p.name+'.':'Seu próximo nível começa hoje.';
-$('dashWeight').textContent=p.weight||logs.at(-1)?.weight||'—';$('dashCalories').textContent=Math.round(t.k);$('dashCalGoal').textContent='meta '+gk+' kcal';$('dashProtein').textContent=t.p.toFixed(0)+' g';$('dashProteinGoal').textContent='meta '+gp+' g';$('dashWater').textContent=w.total+' ml';$('dashWaterGoal').textContent='meta '+gw+' ml';
+$('dashWeight').textContent=p.weight||logs.at(-1)?.weight||'—';$('dashCalories').textContent=Math.round(t.k);$('dashCalGoal').textContent='meta '+gk+' kcal';$('dashProtein').textContent=t.p.toFixed(0)+' g';$('dashProteinGoal').textContent='meta '+gp+' g';$('dashWater').textContent=w.total+' ml';$('dashWaterGoal').textContent='meta '+gw+' ml';$('dashCardioCalories').textContent=Math.round(cardioKcalToday);$('dashCardioMinutes').textContent=cardioMinutesToday+' min';
 let pct=t.k/gk*100;$('ringPct').textContent=Math.round(pct)+'%';ring('calRing',pct);$('calSummary').textContent=Math.round(t.k)+' de '+gk+' kcal';$('calProgress').style.width=Math.min(100,pct)+'%';$('sumProtein').textContent=t.p.toFixed(1)+'g';$('sumCarbs').textContent=t.c.toFixed(1)+'g';$('sumFat').textContent=t.f.toFixed(1)+'g';
 $('nutKcal').textContent=Math.round(t.k);$('nutP').textContent=t.p.toFixed(1)+'g';$('nutGoal').textContent=Math.round(t.k)+' / '+gk+' kcal';$('macroGoals').textContent='Proteína '+gp+' g · Carboidratos '+gc+' g · Gorduras '+gf+' g';$('nutBar').style.width=Math.min(100,pct)+'%';
 $('foodList').innerHTML=dailyMeals().map((x,i)=>`<div class="foodrow"><div><b>${safe(x.name)}</b><small>${safe(x.meal)} · ${safe(x.portion||'porção não informada')} ${x.time?'· '+safe(x.time):''}</small><small>${x.k} kcal · P ${x.p}g · C ${x.c}g · G ${x.f}g</small></div><button class="btn danger small" onclick="deleteFood(${i})">Excluir</button></div>`).join('')||'<div class="empty">Nenhum alimento registrado ainda.</div>';
 let habits=read('habits',{});document.querySelectorAll('[data-habit]').forEach(c=>c.checked=!!habits[day()]?.[c.dataset.habit]);let count=Object.values(habits[day()]||{}).filter(Boolean).length;$('habitCount').textContent=count+' de 4 concluídos';
+let wellness=read('wellness',{}),todayWell=wellness[day()]||{};$('wellSleep').value=todayWell.sleep??'';$('wellSteps').value=todayWell.steps??'';$('wellEnergy').value=todayWell.energy??'';$('wellNote').value=todayWell.note??'';$('wellnessHistory').innerHTML=Object.entries(wellness).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7).map(([d,x])=>`<div class=\"listrow\"><div><b>${safe(d)}</b><small>${x.sleep!==''&&x.sleep!=null?'Sono '+safe(x.sleep)+' h':''}${x.steps!=null?' · '+safe(x.steps)+' passos':''}${x.energy?' · Energia '+safe(x.energy)+'/5':''}${x.note?' · '+safe(x.note):''}</small></div></div>`).join('')||'<div class=\"empty\">Nenhum registro ainda.</div>';
 let workouts=read('workouts',{});$('workoutList').innerHTML=Object.entries(workouts).map(([d,x])=>`<div class="listrow"><div><b>${safe(d)} · ${safe(x.group)}</b><small>${safe(x.exercises).replace(/\n/g,' · ')}</small></div><button class="btn danger small" onclick="deleteWorkout('${safe(d)}')">Excluir</button></div>`).join('')||'<div class="empty">Nenhum treino planejado.</div>';
 let next=Object.entries(workouts)[0];$('nextWorkout').innerHTML=next?`<b>${safe(next[0])} · ${safe(next[1].group)}</b><p class="tiny">${safe(next[1].exercises).replace(/\n/g,'<br>')}</p>`:'Adicione seu planejamento na aba Treinos.';
 $('sessionList').innerHTML=read('sessions',[]).slice().reverse().map(x=>`<div class="listrow"><div><b>${safe(x.date)} · ${x.duration||'—'} min</b><small>${safe(x.note)} · esforço ${safe(x.rpe||'—')}/10</small></div></div>`).join('')||'<div class="empty">Sem sessões registradas.</div>';
+let cardio=read('cardioSessions',[]);$('cardioList').innerHTML=cardio.slice().reverse().map((x,i)=>`<div class="listrow"><div><b>${safe(x.type)} · ${safe(x.duration)} min · ${safe(x.kcal)} kcal</b><small>${safe(x.date)} · intensidade ${safe(x.intensity)}${x.note?' · '+safe(x.note):''}</small></div><button class="btn danger small" onclick="deleteCardio(${cardio.length-1-i})">Excluir</button></div>`).join('')||'<div class="empty">Nenhum cardio registrado.</div>';
 $('waterTotal').textContent=w.total+' ml';$('waterGoalLabel').textContent='Meta: '+gw+' ml';$('waterPct').textContent=Math.round(w.total/gw*100)+'%';ring('waterRing',w.total/gw*100);$('waterDrops').innerHTML=Array.from({length:Math.min(20,Math.ceil(gw/250))},(_,i)=>`<div class="drop ${w.total>i*250?'on':''}" title="${(i+1)*250} ml"></div>`).join('');
 $('waterHistory').innerHTML=read('waterHistory',[]).slice(-7).reverse().map(x=>`<div class="listrow"><b>${safe(x.date)}</b><span>${x.total} ml</span></div>`).join('')||'<div class="empty">Seus registros aparecerão aqui.</div>';
 $('progressList').innerHTML=logs.slice().reverse().map(x=>`<div class="listrow"><div><b>${x.weight} kg ${x.waist?'· cintura '+x.waist+' cm':''}</b><small>${safe(x.date)} ${x.note?'· '+safe(x.note):''}</small></div></div>`).join('')||'<div class="empty">Registre sua primeira avaliação.</div>';
@@ -199,10 +201,14 @@ let goal=+p.goal||0;$('goalWeight').textContent=goal?goal+' kg':'—';let curren
 $('photoGallery').innerHTML=read('photos',[]).slice().reverse().map(x=>`<div class="listrow"><div><b>${safe(x.caption||'Foto de evolução')}</b><small>${safe(x.date)}</small></div></div>`).join('');
 $('profileName').value=p.name||'';$('profileAge').value=p.age||'';$('profileHeight').value=p.height||'';$('profileWeight').value=p.weight||'';$('profileGoal').value=p.goal||'';$('profileObjective').value=p.objective||'Saúde e condicionamento';$('goalKcal').value=gk;$('goalProtein').value=gp;$('goalCarbs').value=gc;$('goalFat').value=gf;$('goalWater').value=gw;
 }
+function saveWellness(){let sleep=$('wellSleep').value,steps=$('wellSteps').value,energy=$('wellEnergy').value;if(sleep===''&&steps===''&&energy==='')return alert('Preencha pelo menos um dado.');let a=read('wellness',{});a[day()]={sleep:sleep===''?'':Math.max(0,Math.min(24,+sleep)),steps:steps===''?'':Math.max(0,Math.round(+steps)),energy,note:$('wellNote').value.trim()};write('wellness',a);render();alert('Acompanhamento salvo!');}
+function exportMonthlyReport(){let foods=read('foods',[]),cardio=read('cardioSessions',[]),sessions=read('sessions',[]),well=read('wellness',{}),month=day().slice(0,7);let rows=[['Tipo','Data','Descrição','Quantidade','Calorias (kcal)','Proteína (g)','Carboidratos (g)','Gorduras (g)']];foods.filter(x=>String(x.day||'').startsWith(month)).forEach(x=>rows.push(['Alimentação',x.day,x.name,x.portion||'',x.k||0,x.p||0,x.c||0,x.f||0]));cardio.filter(x=>String(x.date||'').includes(month.slice(5,7)+'/')&&String(x.date||'').includes(month.slice(0,4))).forEach(x=>rows.push(['Cardio',x.date,x.type,(x.duration||0)+' min',x.kcal||0,'','','']));sessions.filter(x=>String(x.date||'').includes(month.slice(5,7)+'/')&&String(x.date||'').includes(month.slice(0,4))).forEach(x=>rows.push(['Treino',x.date,x.note||'Sessão',(x.duration||0)+' min','','','','']));Object.entries(well).filter(([d])=>d.startsWith(month)).forEach(([d,x])=>rows.push(['Recuperação',d,'Sono / passos / energia',`${x.sleep||'—'} h / ${x.steps||'—'} passos / ${x.energy||'—'}/5`,'','','','']));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='projeto-shape-relatorio-'+month+'.csv';a.click();URL.revokeObjectURL(u);}
 function addFood(){let name=$('foodName').value.trim();if(!name)return alert('Digite o nome do alimento.');let a=read('foods',[]);a.push({name,meal:$('foodMeal').value,portion:$('foodPortion').value,k:+$('foodKcal').value||0,p:+$('foodP').value||0,c:+$('foodC').value||0,f:+$('foodF').value||0,time:$('foodTime').value,day:day()});write('foods',a);['foodName','foodPortion','foodKcal','foodP','foodC','foodF','foodTime'].forEach(id=>$(id).value='');render()}
 function deleteFood(i){let a=read('foods',[]),n=0;for(let j=0;j<a.length;j++){if(a[j].day===day()){if(n===i){a.splice(j,1);break}n++}}write('foods',a);render()}
 function saveWorkout(){let exercises=$('workExercises').value.trim();if(!exercises)return alert('Adicione os exercícios do treino.');let a=read('workouts',{});a[$('workDay').value]={group:$('workGroup').value||'Treino geral',exercises};write('workouts',a);$('workGroup').value=$('workExercises').value='';render()}
 function deleteWorkout(d){let a=read('workouts',{});delete a[d];write('workouts',a);render()}
+function saveCardio(){let duration=+$('cardioDuration').value,kcal=+$('cardioKcal').value;if(!duration||duration<1)return alert('Informe quantos minutos de cardio você fez.');if($('cardioKcal').value===''||kcal<0)return alert('Informe as calorias gastas indicadas pelo aparelho ou relógio.');let a=read('cardioSessions',[]);a.push({type:$('cardioType').value,duration,kcal,intensity:$('cardioIntensity').value,note:$('cardioNote').value.trim(),date:new Date().toLocaleString('pt-BR')});write('cardioSessions',a);['cardioDuration','cardioKcal','cardioNote'].forEach(id=>$(id).value='');render()}
+function deleteCardio(i){let a=read('cardioSessions',[]);if(i>=0&&i<a.length){a.splice(i,1);write('cardioSessions',a);render()}}
 function saveSession(){let note=$('sessionNote').value.trim();if(!note)return alert('Escreva um resumo do treino.');let a=read('sessions',[]);a.push({note,duration:$('sessionDuration').value,rpe:$('sessionRpe').value,date:new Date().toLocaleString('pt-BR')});write('sessions',a);$('sessionNote').value='';$('sessionDuration').value='';$('sessionRpe').value='';render()}
 let timer=null,left=90;function showTimer(){$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}function startTimer(){if(timer)return;if(left<=0)left=+$('timerInput').value||90;timer=setInterval(()=>{left--;showTimer();if(left<=0){clearInterval(timer);timer=null;alert('Descanso concluído! 💪')}},1000)}function pauseTimer(){clearInterval(timer);timer=null}function resetTimer(){pauseTimer();left=Math.max(1,+$('timerInput').value||90);showTimer()}function presetTimer(){$('timerInput').value=$('timerPreset').value;resetTimer()}
 const exercises=['Agachamento livre','Leg press','Cadeira extensora','Mesa flexora','Levantamento terra romeno','Supino reto','Supino inclinado','Crucifixo','Desenvolvimento de ombros','Elevação lateral','Puxada alta','Remada baixa','Remada curvada','Rosca direta','Rosca martelo','Tríceps pulley','Tríceps testa','Panturrilha em pé','Prancha','Abdominal infra'];
@@ -222,21 +228,133 @@ function savePhoto(){let src=$('bodyPreview').src;if(!src||src==='')return alert
 document.querySelectorAll('[data-habit]').forEach(c=>c.onchange=()=>{let a=read('habits',{});a[day()]??={};a[day()][c.dataset.habit]=c.checked;write('habits',a);render()});
 
 const foodDB={
- arroz:{n:'Arroz branco cozido',k:130,p:2.7,c:28.2,f:.3},
- feijao:{n:'Feijão cozido',k:76,p:4.8,c:13.6,f:.5},
- frango:{n:'Peito de frango grelhado',k:159,p:32,c:0,f:2.5},
- ovo:{n:'Ovo inteiro cozido',k:155,p:13,c:1.1,f:11},
- banana:{n:'Banana',k:89,p:1.1,c:22.8,f:.3},
- aveia:{n:'Aveia em flocos',k:394,p:13.9,c:66.6,f:8.5},
- pao:{n:'Pão francês',k:300,p:8,c:58,f:3.1},
- batata:{n:'Batata-doce cozida',k:77,p:.6,c:18.4,f:.1},
- macarrao:{n:'Macarrão cozido',k:157,p:5.8,c:30.9,f:.9},
- leite:{n:'Leite integral',k:61,p:3.2,c:4.7,f:3.3},
- patinho:{n:'Patinho moído cozido',k:219,p:26,c:0,f:12},
- iogurte:{n:'Iogurte natural integral',k:61,p:3.5,c:4.7,f:3.3},
- whey:{n:'Whey protein (pó)',k:400,p:80,c:8,f:6},
- azeite:{n:'Azeite de oliva',k:884,p:0,c:0,f:100}
+ 'arroz':{n:'Arroz branco cozido',k:130,p:2.7,c:28.2,f:0.3,cat:'Carboidratos'},
+ 'arrozint':{n:'Arroz integral cozido',k:124,p:2.6,c:25.8,f:1,cat:'Carboidratos'},
+ 'feijao':{n:'Feijão carioca cozido',k:76,p:4.8,c:13.6,f:0.5,cat:'Carboidratos'},
+ 'feijaopreto':{n:'Feijão preto cozido',k:77,p:4.5,c:14,f:0.5,cat:'Carboidratos'},
+ 'lentilha':{n:'Lentilha cozida',k:93,p:6.3,c:16.3,f:0.5,cat:'Carboidratos'},
+ 'graodebico':{n:'Grão-de-bico cozido',k:164,p:8.9,c:27.4,f:2.6,cat:'Carboidratos'},
+ 'ervilha':{n:'Ervilha cozida',k:84,p:5.4,c:15,f:0.4,cat:'Carboidratos'},
+ 'macarrao':{n:'Macarrão cozido',k:157,p:5.8,c:30.9,f:0.9,cat:'Carboidratos'},
+ 'macarraoint':{n:'Macarrão integral cozido',k:124,p:5,c:26,f:1.1,cat:'Carboidratos'},
+ 'batata':{n:'Batata-doce cozida',k:77,p:0.6,c:18.4,f:0.1,cat:'Carboidratos'},
+ 'batatainglesa':{n:'Batata inglesa cozida',k:52,p:1.2,c:11.9,f:0.1,cat:'Carboidratos'},
+ 'mandioca':{n:'Mandioca cozida',k:125,p:0.6,c:30.1,f:0.3,cat:'Carboidratos'},
+ 'inhame':{n:'Inhame cozido',k:97,p:2.1,c:23.2,f:0.2,cat:'Carboidratos'},
+ 'mandioquinha':{n:'Mandioquinha cozida',k:80,p:0.9,c:18.9,f:0.2,cat:'Carboidratos'},
+ 'cuscuz':{n:'Cuscuz de milho cozido',k:112,p:2.2,c:25.3,f:0.7,cat:'Carboidratos'},
+ 'tapioca':{n:'Tapioca pronta',k:230,p:0.2,c:57,f:0,cat:'Carboidratos'},
+ 'aveia':{n:'Aveia em flocos',k:394,p:13.9,c:66.6,f:8.5,cat:'Carboidratos'},
+ 'granola':{n:'Granola tradicional',k:420,p:10,c:64,f:12,cat:'Carboidratos'},
+ 'quinoa':{n:'Quinoa cozida',k:120,p:4.4,c:21.3,f:1.9,cat:'Carboidratos'},
+ 'pao':{n:'Pão francês',k:300,p:8,c:58,f:3.1,cat:'Carboidratos'},
+ 'paointegral':{n:'Pão integral',k:253,p:9.4,c:43,f:3.7,cat:'Carboidratos'},
+ 'paoforma':{n:'Pão de forma branco',k:266,p:8,c:50,f:3.2,cat:'Carboidratos'},
+ 'batatadoceassada':{n:'Batata-doce assada',k:90,p:2,c:20.7,f:0.1,cat:'Carboidratos'},
+ 'milho':{n:'Milho verde cozido',k:98,p:3.2,c:21,f:1.2,cat:'Carboidratos'},
+ 'farinhaarroz':{n:'Farinha de arroz',k:366,p:6,c:80,f:1.4,cat:'Carboidratos'},
+ 'farinhaveia':{n:'Farinha de aveia',k:404,p:14,c:66,f:9,cat:'Carboidratos'},
+ 'frango':{n:'Peito de frango grelhado',k:159,p:32,c:0,f:2.5,cat:'Proteínas'},
+ 'frangocozido':{n:'Peito de frango cozido',k:163,p:31,c:0,f:3.6,cat:'Proteínas'},
+ 'coxa':{n:'Coxa de frango assada sem pele',k:215,p:28,c:0,f:11,cat:'Proteínas'},
+ 'patinho':{n:'Patinho moído cozido',k:219,p:26,c:0,f:12,cat:'Proteínas'},
+ 'alcatra':{n:'Alcatra grelhada',k:239,p:31,c:0,f:12,cat:'Proteínas'},
+ 'acem':{n:'Acém cozido',k:215,p:27,c:0,f:11,cat:'Proteínas'},
+ 'carnepanela':{n:'Carne bovina cozida magra',k:210,p:28,c:0,f:10,cat:'Proteínas'},
+ 'lombo':{n:'Lombo suíno assado',k:210,p:29,c:0,f:9,cat:'Proteínas'},
+ 'tilapia':{n:'Tilápia grelhada',k:128,p:26,c:0,f:2.7,cat:'Proteínas'},
+ 'salmao':{n:'Salmão grelhado',k:208,p:20,c:0,f:13,cat:'Proteínas'},
+ 'sardinha':{n:'Sardinha em conserva escorrida',k:208,p:25,c:0,f:11,cat:'Proteínas'},
+ 'atumagua':{n:'Atum em água escorrido',k:116,p:26,c:0,f:1,cat:'Proteínas'},
+ 'atumoleo':{n:'Atum em óleo escorrido',k:198,p:27,c:0,f:9,cat:'Proteínas'},
+ 'merluza':{n:'Merluza cozida',k:90,p:19,c:0,f:1.5,cat:'Proteínas'},
+ 'camarao':{n:'Camarão cozido',k:99,p:24,c:0.2,f:0.3,cat:'Proteínas'},
+ 'ovo':{n:'Ovo inteiro cozido',k:155,p:13,c:1.1,f:11,cat:'Proteínas'},
+ 'clara':{n:'Clara de ovo',k:52,p:11,c:0.7,f:0.2,cat:'Proteínas'},
+ 'gema':{n:'Gema de ovo',k:322,p:16,c:3.6,f:27,cat:'Proteínas'},
+ 'peru':{n:'Peito de peru fatiado',k:104,p:17,c:2,f:2,cat:'Proteínas'},
+ 'tofu':{n:'Tofu',k:76,p:8,c:1.9,f:4.8,cat:'Proteínas'},
+ 'proteinasoja':{n:'Proteína texturizada de soja hidratada',k:120,p:18,c:8,f:1,cat:'Proteínas'},
+ 'banana':{n:'Banana prata',k:98,p:1.3,c:26,f:0.1,cat:'Frutas'},
+ 'maca':{n:'Maçã com casca',k:56,p:0.3,c:15,f:0.0,cat:'Frutas'},
+ 'mamao':{n:'Mamão papaia',k:40,p:0.5,c:10,f:0.1,cat:'Frutas'},
+ 'morango':{n:'Morango',k:30,p:0.9,c:6.8,f:0.3,cat:'Frutas'},
+ 'melancia':{n:'Melancia',k:33,p:0.9,c:8,f:0,cat:'Frutas'},
+ 'uva':{n:'Uva',k:69,p:0.7,c:18,f:0.2,cat:'Frutas'},
+ 'manga':{n:'Manga',k:60,p:0.8,c:15,f:0.4,cat:'Frutas'},
+ 'laranja':{n:'Laranja',k:47,p:0.9,c:12,f:0.1,cat:'Frutas'},
+ 'pera':{n:'Pera',k:57,p:0.4,c:15,f:0.1,cat:'Frutas'},
+ 'abacaxi':{n:'Abacaxi',k:48,p:0.5,c:12,f:0.1,cat:'Frutas'},
+ 'kiwi':{n:'Kiwi',k:61,p:1.1,c:15,f:0.5,cat:'Frutas'},
+ 'abacate':{n:'Abacate',k:96,p:1.2,c:6,f:8.4,cat:'Frutas'},
+ 'goiaba':{n:'Goiaba',k:54,p:1.1,c:13,f:0.4,cat:'Frutas'},
+ 'acerola':{n:'Acerola',k:33,p:0.9,c:8,f:0.2,cat:'Frutas'},
+ 'melão':{n:'Melão',k:29,p:0.7,c:7,f:0.1,cat:'Frutas'},
+ 'ameixa':{n:'Ameixa fresca',k:46,p:0.7,c:11,f:0.3,cat:'Frutas'},
+ 'tangerina':{n:'Tangerina',k:53,p:0.8,c:13,f:0.3,cat:'Frutas'},
+ 'coco':{n:'Polpa de coco fresca',k:354,p:3.3,c:15,f:33,cat:'Frutas'},
+ 'brocolis':{n:'Brócolis cozido',k:25,p:2.1,c:4.4,f:0.5,cat:'Legumes e verduras'},
+ 'cenoura':{n:'Cenoura cozida',k:30,p:0.8,c:6.7,f:0.2,cat:'Legumes e verduras'},
+ 'alface':{n:'Alface',k:14,p:1.3,c:2.4,f:0.2,cat:'Legumes e verduras'},
+ 'tomate':{n:'Tomate',k:18,p:0.9,c:3.9,f:0.2,cat:'Legumes e verduras'},
+ 'pepino':{n:'Pepino',k:15,p:0.7,c:3.6,f:0.1,cat:'Legumes e verduras'},
+ 'abobrinha':{n:'Abobrinha cozida',k:15,p:1.1,c:2.7,f:0.4,cat:'Legumes e verduras'},
+ 'couve':{n:'Couve refogada',k:90,p:2.5,c:7,f:6,cat:'Legumes e verduras'},
+ 'beterraba':{n:'Beterraba cozida',k:44,p:1.7,c:10,f:0.2,cat:'Legumes e verduras'},
+ 'repolho':{n:'Repolho',k:25,p:1.3,c:5.8,f:0.1,cat:'Legumes e verduras'},
+ 'espinafre':{n:'Espinafre cozido',k:23,p:3,c:3.8,f:0.3,cat:'Legumes e verduras'},
+ 'abobora':{n:'Abóbora cozida',k:48,p:1.4,c:10.8,f:0.7,cat:'Legumes e verduras'},
+ 'vagem':{n:'Vagem cozida',k:35,p:1.9,c:7.9,f:0.3,cat:'Legumes e verduras'},
+ 'leite':{n:'Leite integral',k:61,p:3.2,c:4.7,f:3.3,cat:'Laticínios'},
+ 'leitedesnatado':{n:'Leite desnatado',k:35,p:3.4,c:5,f:0.1,cat:'Laticínios'},
+ 'leitesemidesnatado':{n:'Leite semidesnatado',k:45,p:3.2,c:4.8,f:1.5,cat:'Laticínios'},
+ 'iogurte':{n:'Iogurte natural integral',k:61,p:3.5,c:4.7,f:3.3,cat:'Laticínios'},
+ 'iogurtegrego':{n:'Iogurte tipo grego natural',k:120,p:5,c:8,f:7,cat:'Laticínios'},
+ 'iogurteproteico':{n:'Iogurte proteico natural (referência)',k:65,p:10,c:4,f:0.5,cat:'Laticínios'},
+ 'queijominas':{n:'Queijo minas frescal',k:264,p:17.4,c:3.2,f:20.2,cat:'Laticínios'},
+ 'mussarela':{n:'Queijo muçarela',k:330,p:22,c:2,f:25,cat:'Laticínios'},
+ 'ricota':{n:'Ricota',k:140,p:12,c:3,f:8,cat:'Laticínios'},
+ 'cottage':{n:'Queijo cottage',k:98,p:11,c:3.4,f:4.3,cat:'Laticínios'},
+ 'requeijao':{n:'Requeijão tradicional',k:257,p:9,c:3,f:23,cat:'Laticínios'},
+ 'leiteempo':{n:'Leite em pó integral',k:497,p:26,c:38,f:27,cat:'Laticínios'},
+ 'leiteempodesnatado':{n:'Leite em pó desnatado',k:362,p:35,c:52,f:1,cat:'Laticínios'},
+ 'azeite':{n:'Azeite de oliva',k:884,p:0,c:0,f:100,cat:'Gorduras e sementes'},
+ 'amendoim':{n:'Amendoim torrado',k:585,p:25,c:21,f:49,cat:'Gorduras e sementes'},
+ 'pastamendoim':{n:'Pasta de amendoim integral',k:588,p:25,c:20,f:50,cat:'Gorduras e sementes'},
+ 'castanha':{n:'Castanha-de-caju',k:570,p:18,c:30,f:46,cat:'Gorduras e sementes'},
+ 'castanhaPara':{n:'Castanha-do-pará',k:643,p:14,c:12,f:63,cat:'Gorduras e sementes'},
+ 'nozes':{n:'Nozes',k:654,p:15,c:14,f:65,cat:'Gorduras e sementes'},
+ 'chia':{n:'Chia',k:486,p:17,c:42,f:31,cat:'Gorduras e sementes'},
+ 'linhaça':{n:'Linhaça',k:534,p:18,c:29,f:42,cat:'Gorduras e sementes'},
+ 'se girassol':{n:'Semente de girassol',k:584,p:21,c:20,f:51,cat:'Gorduras e sementes'},
+ 'manteiga':{n:'Manteiga',k:717,p:0.9,c:0.1,f:81,cat:'Gorduras e sementes'},
+ 'whey':{n:'Whey protein em pó (referência)',k:400,p:80,c:8,f:6,cat:'Suplementos'},
+ 'albumina':{n:'Albumina em pó (referência)',k:360,p:80,c:4,f:1,cat:'Suplementos'},
+ 'caseina':{n:'Caseína em pó (referência)',k:370,p:80,c:5,f:2,cat:'Suplementos'},
+ 'creatina':{n:'Creatina monohidratada',k:0,p:0,c:0,f:0,cat:'Suplementos'},
+ 'hipercalorico':{n:'Hipercalórico em pó (referência)',k:380,p:15,c:75,f:4,cat:'Suplementos'},
+ 'maltodextrina':{n:'Maltodextrina em pó',k:380,p:0,c:95,f:0,cat:'Suplementos'},
+ 'cereal':{n:'Cereal matinal açucarado',k:380,p:6,c:84,f:2,cat:'Outros'},
+ 'chocolate':{n:'Chocolate ao leite',k:535,p:7,c:59,f:30,cat:'Outros'},
+ 'mel':{n:'Mel',k:304,p:0.3,c:82,f:0,cat:'Outros'},
+ 'acucar':{n:'Açúcar',k:387,p:0,c:100,f:0,cat:'Outros'},
+ 'biscoito':{n:'Biscoito água e sal',k:430,p:10,c:70,f:12,cat:'Outros'},
+ 'torrada':{n:'Torrada tradicional',k:390,p:11,c:72,f:5,cat:'Outros'},
+ 'pipoca':{n:'Pipoca estourada sem óleo',k:387,p:13,c:78,f:4.5,cat:'Outros'},
+ 'geleia':{n:'Geleia de fruta',k:250,p:0.4,c:63,f:0.1,cat:'Outros'},
+ 'mucilon':{n:'Cereal infantil multicereais (referência)',k:380,p:8,c:82,f:2,cat:'Outros'},
+ 'farinhalactea':{n:'Farinha láctea (referência)',k:400,p:12,c:75,f:5,cat:'Outros'},
 };
+
+function renderFoodOptions(){
+ const sel=$('dbFood'),q=($('dbSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),cat=$('dbCategory')?.value||'Todas',previous=sel.value;
+ const groups={};Object.entries(foodDB).forEach(([key,f])=>{if((cat==='Todas'||f.cat===cat)&&(!q||f.n.toLocaleLowerCase('pt-BR').includes(q))) (groups[f.cat]??=[]).push([key,f.n]);});
+ sel.innerHTML='<option value="">Selecione um alimento</option>'+Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')).map(([g,items])=>`<optgroup label="${g}">${items.sort((a,b)=>a[1].localeCompare(b[1],'pt-BR')).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup>`).join('');
+ if(previous&&foodDB[previous]&&Array.from(sel.options).some(o=>o.value===previous))sel.value=previous;
+ $('foodCount').textContent=Object.values(groups).reduce((n,a)=>n+a.length,0);
+ calcFoodDB();
+}
+
 function calcFoodDB(){
  let key=$('dbFood').value, grams=Math.max(0,+$('dbGrams').value||0), f=foodDB[key];
  if(!f){$('dbResult').innerHTML='<div><b>—</b><small>kcal</small></div><div><b>—</b><small>Proteína</small></div><div><b>—</b><small>Carboidrato</small></div><div><b>—</b><small>Gordura</small></div>';return}
@@ -292,6 +410,6 @@ function renderLifts(){
   write('mealPlan','META INICIAL: aproximadamente 2.300 kcal | Proteína 145 g | Carboidratos 290 g | Gorduras 65 g | Água 2.500 ml\n\n07h Café: 2 ovos, pão integral 50 g, banana 100 g, aveia 30 g.\n10h Lanche: iogurte natural 170 g, aveia 20 g, mamão 150 g, leite 250 ml.\n12h Almoço: arroz cozido 180 g, feijão 100 g, frango 120 g, salada 150 g, azeite 5 g.\n16h Pré-treino: 2 fatias de pão integral, 1 banana, pasta de amendoim 10 g.\n19h30 Jantar: tilápia 150 g, batata cozida 250 g, legumes 150 g, azeite 5 g.\n21h30 Complemento: castanhas ou amendoim 15 g.\n\nCardápio de referência: registre os alimentos no diário para conferir calorias e macros reais. Ajuste com nutricionista conforme evolução e saúde.');
  }
 })();
-initProfiles();$('dbFood').onchange=calcFoodDB;renderExercises();render();renderLifts();calcFoodDB();showTimer();$('mealPlan').value=read('mealPlan','');$('chatLog').innerHTML=read('chatNotes',[]).map(x=>`<div class="bubble me">${safe(x.text)}</div>`).join('')||'<div class="bubble">Olá! As anotações deste perfil ficam separadas.</div>';
+initProfiles();$('dbFood').onchange=calcFoodDB;renderFoodOptions();renderExercises();render();renderLifts();calcFoodDB();showTimer();$('mealPlan').value=read('mealPlan','');$('chatLog').innerHTML=read('chatNotes',[]).map(x=>`<div class="bubble me">${safe(x.text)}</div>`).join('')||'<div class="bubble">Olá! As anotações deste perfil ficam separadas.</div>';
 </script>
 </body></html>
